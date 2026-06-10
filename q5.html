@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Expense Breakdown</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    padding:20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+    color:#333;
+}
+
+.card{
+    background:#fff;
+    padding:20px;
+    margin-bottom:25px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.chart-box{
+    height:450px;
+}
+
+.row{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.col{
+    flex:1;
+    min-width:350px;
+}
+
+.info{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.box{
+    flex:1;
+    min-width:250px;
+    padding:15px;
+    border-radius:8px;
+    text-align:center;
+    color:white;
+}
+
+.high{
+    background:#dc3545;
+}
+
+.low{
+    background:#28a745;
+}
+
+ul{
+    padding-left:20px;
+}
+
+li{
+    margin:8px 0;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Financial Expense Breakdown</h1>
+
+<div class="row">
+
+<div class="col">
+<div class="card">
+<h2>Expenses by Category</h2>
+<div class="chart-box">
+<canvas id="barChart"></canvas>
+</div>
+</div>
+</div>
+
+<div class="col">
+<div class="card">
+<h2>Expense Distribution (Donut Chart)</h2>
+<div class="chart-box">
+<canvas id="donutChart"></canvas>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="card">
+<h2>Savings Trend Over Time</h2>
+<div class="chart-box">
+<canvas id="lineChart"></canvas>
+</div>
+</div>
+
+<div class="card">
+
+<h2>Expense Highlights</h2>
+
+<div class="info">
+
+<div class="box high">
+<h3>Highest Expense</h3>
+<h2>Rent</h2>
+<p>$1,200</p>
+</div>
+
+<div class="box low">
+<h3>Lowest Expense</h3>
+<h2>Utilities</h2>
+<p>$200</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+<h2>Analysis</h2>
+
+<ul>
+<li>Rent consumes the largest portion of total expenses.</li>
+<li>Food and transportation are the next major spending categories.</li>
+<li>Utilities account for the smallest share of expenses.</li>
+<li>Savings show a consistent upward trend throughout the year.</li>
+<li>Expense management can improve by reducing discretionary spending.</li>
+<li>Higher savings in later months indicate better financial planning.</li>
+</ul>
+
+</div>
+
+</div>
+
+<script>
+
+// Expense Categories
+const categories = [
+'Rent',
+'Food',
+'Transport',
+'Utilities',
+'Entertainment',
+'Healthcare'
+];
+
+const expenses = [
+1200,
+600,
+350,
+200,
+300,
+250
+];
+
+// Bar Chart
+new Chart(document.getElementById('barChart'),{
+type:'bar',
+data:{
+labels:categories,
+datasets:[{
+label:'Expenses ($)',
+data:expenses,
+backgroundColor:[
+'#3498db',
+'#2ecc71',
+'#f39c12',
+'#9b59b6',
+'#e74c3c',
+'#1abc9c'
+]
+}]
+},
+options:{
+responsive:true
+}
+});
+
+// Donut Chart
+new Chart(document.getElementById('donutChart'),{
+type:'doughnut',
+data:{
+labels:categories,
+datasets:[{
+data:expenses,
+backgroundColor:[
+'#3498db',
+'#2ecc71',
+'#f39c12',
+'#9b59b6',
+'#e74c3c',
+'#1abc9c'
+]
+}]
+},
+options:{
+responsive:true
+}
+});
+
+// Savings Trend
+const months = [
+'Jan','Feb','Mar','Apr',
+'May','Jun','Jul','Aug',
+'Sep','Oct','Nov','Dec'
+];
+
+const savings = [
+200,250,300,350,
+400,450,500,550,
+600,650,700,800
+];
+
+new Chart(document.getElementById('lineChart'),{
+type:'line',
+data:{
+labels:months,
+datasets:[{
+label:'Savings ($)',
+data:savings,
+borderColor:'green',
+backgroundColor:'rgba(0,128,0,0.1)',
+fill:true,
+tension:0.4
+}]
+},
+options:{
+responsive:true
+}
+});
+
+</script>
+
+</body>
+</html>
